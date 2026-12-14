@@ -7,6 +7,8 @@ from pathlib import Path
 
 from bridge_utils import BridgeError, normalize_shots, read_bridge
 
+FPS = 30
+
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(
@@ -17,7 +19,6 @@ def parse_args(argv=None):
         "--out",
         help="Output folder (default: <project>/renders/remotion)",
     )
-    parser.add_argument("--fps", type=int, default=30, help="Composition FPS (default: 30)")
     parser.add_argument(
         "--overwrite",
         action="store_true",
@@ -30,9 +31,9 @@ def write_json(path, value):
     path.write_text(f"{json.dumps(value, indent=2, ensure_ascii=False)}\n", encoding="utf-8")
 
 
-def generate(bridge_path, out_dir, fps=30, overwrite=False):
+def generate(bridge_path, out_dir, overwrite=False):
     bridge, resolved_bridge_path = read_bridge(bridge_path)
-    shots = normalize_shots(bridge, fps=fps)
+    shots = normalize_shots(bridge, fps=FPS)
     out_dir = Path(out_dir).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -49,7 +50,7 @@ def generate(bridge_path, out_dir, fps=30, overwrite=False):
     write_json(out_dir / "full.props.json", {"bridge": bridge})
     manifest = {
         "bridge": str(resolved_bridge_path),
-        "fps": fps,
+        "fps": FPS,
         "composition_id": "LanternShort",
         "shots": [],
     }
@@ -108,7 +109,7 @@ def main(argv=None):
     bridge_path = Path(args.bridge).resolve()
     output = Path(args.out).resolve() if args.out else bridge_path.parent / "renders" / "remotion"
     try:
-        output, count = generate(bridge_path, output, fps=args.fps, overwrite=args.overwrite)
+        output, count = generate(bridge_path, output, overwrite=args.overwrite)
     except (BridgeError, OSError) as error:
         print(f"bridge_shots: {error}", file=sys.stderr)
         return 1

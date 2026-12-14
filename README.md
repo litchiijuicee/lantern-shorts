@@ -56,6 +56,34 @@ ffmpeg -i lantern-world-short.webm -c:v libx264 -pix_fmt yuv420p -c:a aac lanter
 
 No sample character artwork is included. Only use character images and audio you created, licensed, or have permission to use. The browser renderer keeps uploaded files in memory and does not upload them.
 
+## Render with Remotion
+
+The Remotion composition renders the bridge manifest as a timed short with a 3D Three.js environment and an optional 2D character image. Create full-story and per-shot props from the skill folder:
+
+```powershell
+python .\skills\lantern-shorts\scripts\bridge_shots.py --bridge .\skills\lantern-shorts\projects\moonlit-crossing\bridge.json
+node .\skills\lantern-shorts\scripts\bridge-stills.mjs --bridge .\skills\lantern-shorts\projects\moonlit-crossing\bridge.json
+python .\skills\lantern-shorts\scripts\sbs_sheet.py --frames .\skills\lantern-shorts\projects\moonlit-crossing\frames\stills --out .\skills\lantern-shorts\projects\moonlit-crossing\renders\storyboard.svg
+```
+
+Render the full composition from the renderer directory:
+
+```powershell
+Set-Location .\skills\lantern-shorts\renderer
+npm run remotion:studio
+npm run remotion:render -- ..\projects\moonlit-crossing\renders\final.mp4 --props ..\projects\moonlit-crossing\renders\remotion\full.props.json --public-dir ..\projects\moonlit-crossing
+```
+
+For per-shot clips, use the generated `shot-NN.props.json` files as `--props`, render to matching `shot-NN.mp4` paths under `renders/shots`, then return to the skill folder and join them:
+
+```powershell
+Set-Location ..
+python .\scripts\bridge_merge.py --bridge .\projects\moonlit-crossing\bridge.json --clips .\projects\moonlit-crossing\renders\shots --out .\projects\moonlit-crossing\renders\final.mp4
+python .\scripts\short_qa.py --bridge .\projects\moonlit-crossing\bridge.json --render .\projects\moonlit-crossing\renders\final.mp4 --report .\projects\moonlit-crossing\reports\qc-report.md
+```
+
+`bridge_merge.py` needs FFmpeg; encoded render checks in `short_qa.py` need `ffprobe`. Remotion's license is separate from this skill's MIT license; check [current Remotion license terms](https://www.remotion.dev/docs/license/pricing) before commercial use or automated rendering.
+
 ## Create a production folder
 
 From the skill directory:
@@ -64,7 +92,7 @@ From the skill directory:
 node .\scripts\create-project.mjs --name moonlit-crossing --out .\projects
 ```
 
-The scaffold includes a script, shot list, audio plan, reference log, asset sheet, frame folder, renderer bridge manifest, and reports for context, characters, depth, color grade, lighting, motion, outlines, textures, audio direction, and final QC.
+The scaffold includes `STYLE_BIBLE.md`, a script, shot list, audio plan, reference log, asset sheet, frame folder, renderer bridge manifest, and reports for context, characters, depth, color grade, lighting, motion, outlines, textures, audio direction, and final QC.
 
 ## Generate original audio locally
 
@@ -102,7 +130,7 @@ skills/lantern-shorts/
   scripts/          project scaffold and optional ElevenLabs TTS
   audio/            original procedural ambience, effects, and local mixing tools
   bridge/           typed Three.js story, world, cast, and render pipeline
-  renderer/         Three.js browser preview and WebM recorder
+  renderer/         Three.js browser preview plus Remotion CLI/composition
 ```
 
 ## License

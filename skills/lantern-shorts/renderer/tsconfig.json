@@ -12,8 +12,21 @@
       "three/addons/*": ["./node_modules/@types/three/examples/jsm/*"],
       "three/*": ["./node_modules/@types/three/*"],
       "react": ["./node_modules/@types/react/index.d.ts"],
-      "react/*": ["./node_modules/@types/react/*"]
+      "react/*": ["./node_modules/@types/react/*"],
+      "remotion": ["./node_modules/remotion/dist/cjs/index.d.ts"],
+      "@remotion/three": ["./node_modules/@remotion/three/dist/cjs/index.d.ts"],
+      "@remotion/cli/config": ["./node_modules/@remotion/cli/dist/config/index.d.ts"],
+      "@react-three/fiber": [
+        "./node_modules/@react-three/fiber/dist/react-three-fiber.cjs.d.ts"
+      ]
     }
   },
-  "include": ["../bridge/**/*.ts", "../bridge/**/*.tsx"]
+  "include": [
+    "../bridge/**/*.ts",
+    "../bridge/**/*.tsx",
+    "../templates/sandbox_index_example.tsx",
+    "src/remotion/**/*.ts",
+    "src/remotion/**/*.tsx",
+    "remotion.config.ts"
+  ]
 }
