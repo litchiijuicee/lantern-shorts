@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Compose a luminous fantasy short with a 2D traveler in a Three.js world."
+    />
+    <title>Lantern World Shorts</title>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Lantern World Shorts home">
+          <span class="brand-mark" aria-hidden="true">✦</span>
+          <span>Lantern <span class="brand-light">World</span></span>
+        </a>
+        <p class="topbar-note">A little story, made luminous</p>
+        <span class="format-chip">THREE.JS STUDIO</span>
+      </header>
+
+      <section class="workspace" aria-label="Short video workspace">
+        <aside class="control-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">YOUR NEXT SHORT</p>
+            <h1>Make a moment<br />that stays.</h1>
+            <p class="intro">Pair your 2D traveler with a quiet, living world.</p>
+          </div>
+
+          <form id="studio-form">
+            <div class="field">
+              <label for="story-title">Story title</label>
+              <input id="story-title" name="title" value="A Light Across the Valley" maxlength="64" />
+            </div>
+
+            <div class="field">
+              <label for="caption-text">On-screen caption <span class="optional">optional</span></label>
+              <input
+                id="caption-text"
+                name="caption"
+                value="A small light drifted across the valley."
+                maxlength="80"
+              />
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="environment">World</label>
+                <select id="environment" name="environment">
+                  <option value="dawn-meadow">Dawn meadow</option>
+                  <option value="moonlit-coast">Moonlit coast</option>
+                  <option value="cloud-garden">Cloud garden</option>
+                </select>
+              </div>
+              <div class="field duration-field">
+                <label for="duration">Length</label>
+                <div class="input-suffix">
+                  <input id="duration" name="duration" type="number" min="3" max="90" value="12" />
+                  <span>sec</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="character-file">Character artwork <span class="optional">optional</span></label>
+              <label class="upload-control" for="character-file">
+                <span class="upload-icon" aria-hidden="true">↥</span>
+                <span id="character-file-name">Choose a transparent PNG</span>
+                <input id="character-file" type="file" accept="image/png,image/webp,image/jpeg" />
+              </label>
+              <p class="field-hint">Only use artwork you own or have permission to publish.</p>
+            </div>
+
+            <div class="field">
+              <label for="audio-file">Voice or music <span class="optional">optional</span></label>
+              <label class="upload-control compact" for="audio-file">
+                <span class="upload-icon audio-icon" aria-hidden="true">♫</span>
+                <span id="audio-file-name">Add an audio track</span>
+                <input id="audio-file" type="file" accept="audio/*" />
+              </label>
+            </div>
+
+            <div class="button-row">
+              <button class="button button-quiet" id="preview-button" type="button">
+                <span aria-hidden="true">▶</span> Preview
+              </button>
+              <button class="button button-primary" id="record-button" type="button">
+                <span class="record-dot" aria-hidden="true"></span> Record video
+              </button>
+            </div>
+            <button class="stop-button" id="stop-button" type="button" disabled>Stop recording</button>
+          </form>
+
+          <div class="status-card">
+            <div class="status-indicator" aria-hidden="true"></div>
+            <div>
+              <p class="status-title" id="status-title">Ready when you are</p>
+              <p class="status-copy" id="status-message" role="status" aria-live="polite">
+                Your files stay in this browser.
+              </p>
+            </div>
+          </div>
+          <a class="download-link" id="download-link" hidden>Download your WebM</a>
+          <p class="privacy-note">Local preview · No uploads · WebM export</p>
+        </aside>
+
+        <section class="preview-column" aria-label="Live scene preview">
+          <div class="preview-toolbar">
+            <div>
+              <p class="eyebrow">SCENE PREVIEW</p>
+              <p class="preview-subtitle">A 2D traveler in a 3D world</p>
+            </div>
+            <label class="aspect-select">
+              <span class="sr-only">Video aspect ratio</span>
+              <select id="aspect-ratio" aria-label="Video aspect ratio">
+                <option value="9:16">9:16 portrait</option>
+                <option value="16:9">16:9 landscape</option>
+                <option value="1:1">1:1 square</option>
+              </select>
+            </label>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage" id="stage">
+              <canvas id="scene-canvas" aria-label="Animated fantasy scene preview"></canvas>
+              <div class="stage-badge"><span aria-hidden="true">✦</span> ORIGINAL WORLD</div>
+              <div class="stage-footer">
+                <span>soft light, slow wonder</span>
+                <span id="time-readout">00:00 / 00:12</span>
+              </div>
+            </div>
+          </div>
+          <div class="preview-caption">
+            <span class="caption-glyph" aria-hidden="true">✧</span>
+            <p><strong>A world of your own.</strong> Add original art and shape it into a story.</p>
+          </div>
+        </section>
+      </section>
+      <footer class="footer"><span>Made for little stories and wide skies.</span><span>Canvas recording is supported in modern desktop browsers.</span></footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

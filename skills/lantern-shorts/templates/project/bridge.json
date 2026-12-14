@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "title": "A Light Across the Valley",
+  "duration_seconds": 30,
+  "aspect_ratio": "9:16",
+  "environment": "dawn-meadow",
+  "character": {
+    "image": "",
+    "height": 2.8
+  },
+  "audio": {
+    "file": ""
+  },
+  "shots": [
+    {
+      "start_s": 0,
+      "end_s": 30,
+      "camera": "slow push-in",
+      "action": "The traveler follows a drifting light toward the ridge.",
+      "caption": ""
+    }
+  ]
+}

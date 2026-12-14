@@ -1,0 +1,5 @@
+shot_id,start_s,end_s,location,character_action,camera,visual_beat,dialogue_or_vo,caption,transition
+S01,0,3,dawn-meadow,,"wide push-in",hook,,,
+S02,3,10,dawn-meadow,,"medium hold",setup,,,
+S03,10,20,dawn-meadow,,"slow drift",turn,,,
+S04,20,30,dawn-meadow,,"close hold",payoff,,,
